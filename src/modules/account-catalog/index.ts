@@ -5,9 +5,22 @@
  * "@/modules/account-catalog", never from files inside this folder.
  */
 export {
+  getAdAccount,
   listAccessibleAdAccounts,
   type AccessibleAccounts,
   type AccountSource,
   type AdAccountSummary,
 } from "./accounts";
+export {
+  checkCampaignMode,
+  getAdSet,
+  getCampaign,
+  listAdSets,
+  listCampaigns,
+  SourceMismatchError,
+  type AdSetSummary,
+  type BudgetType,
+  type CampaignModeCheck,
+  type CampaignSummary,
+} from "./sources";
 export { cacheAdAccounts } from "./store";

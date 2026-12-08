@@ -144,3 +144,31 @@ export async function listAccessibleAdAccounts(
   accounts.sort((x, y) => order[x.ownership] - order[y.ownership] || x.name.localeCompare(y.name));
   return { accounts, failedSources };
 }
+
+/**
+ * One ad account, read as the signed-in person. Meta refuses the request if they can't access it,
+ * so this doubles as an access check.
+ */
+export async function getAdAccount(
+  client: Pick<MetaClient, "get">,
+  accountId: string,
+  portfolioBusinessId: string,
+): Promise<AdAccountSummary> {
+  const a = await client.get<RawAccount>(`/${accountId}`, { fields: FIELDS });
+  const id = normaliseId(a.id ?? accountId);
+  const status = a.account_status ?? 0;
+  const businessId = a.business?.id ?? null;
+  return {
+    id,
+    name: a.name ?? id,
+    currency: a.currency ?? "",
+    timezone: a.timezone_name ?? "",
+    status,
+    statusLabel: STATUS_LABELS[status] ?? `Status ${status}`,
+    selectable: status === 1,
+    ownership: !businessId ? "no_business" : businessId === portfolioBusinessId ? "portfolio" : "other_business",
+    businessId,
+    businessName: a.business?.name ?? null,
+    sources: [],
+  };
+}
