@@ -5,4 +5,6 @@
  * Public entry point of this module. Other modules and pages import only from
  * "@/modules/meta-gateway", never from files inside this folder.
  */
-export {};
+export { createMetaClient, type MetaClient, type MetaClientOptions } from "./client";
+export { MetaApiError, MetaNetworkError, WriteBlockedError } from "./errors";
+export { assertWriteAllowed, type WriteContext, type WritePolicy, type WriteRequest } from "./guard";
