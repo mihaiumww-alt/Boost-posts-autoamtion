@@ -12,3 +12,4 @@ export {
   STATE_MAX_AGE_SECONDS,
 } from "./session";
 export type { LoginOutcome } from "./login";
+export { getMetaClientForUser, ReconnectRequiredError } from "./meta-client";

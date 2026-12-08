@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -40,6 +41,13 @@ async function Account() {
           <p>No Facebook connection stored.</p>
         )}
       </section>
+
+      <Link
+        href="/new"
+        className="rounded-md bg-blue-600 px-4 py-3 text-center font-medium text-white hover:bg-blue-700"
+      >
+        Create paused ads →
+      </Link>
 
       <form action="/api/auth/logout" method="post">
         <button type="submit" className="rounded-md border border-current/30 px-4 py-2 text-sm hover:bg-current/10">
