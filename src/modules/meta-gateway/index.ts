@@ -8,3 +8,12 @@
 export { createMetaClient, type MetaClient, type MetaClientOptions } from "./client";
 export { MetaApiError, MetaNetworkError, WriteBlockedError } from "./errors";
 export { assertWriteAllowed, type WriteContext, type WritePolicy, type WriteRequest } from "./guard";
+export {
+  buildLoginDialogUrl,
+  exchangeCodeForToken,
+  exchangeForLongLivedToken,
+  inspectToken,
+  type OAuthApp,
+  type TokenInfo,
+  type TokenResult,
+} from "./oauth";
